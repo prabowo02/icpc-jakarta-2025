@@ -1,0 +1,54 @@
+\input{tpl_icpc.tex}
+
+\begin{document}
+
+\ptitle{J}{AND and/or OR}
+
+Suppose you have a non-negative integer $x$. You can do two types of operations:
+
+\begin{enumerate}
+  \item $x := x \textrm{ AND } 2x$;
+  \item $x := x \textrm{ OR } 2x$;
+\end{enumerate}
+
+where \textrm{AND} and \textrm{OR} are the bitwise AND and bitwise OR operations, respectively.
+
+You are given three integers $N$, $A$, and $B$.
+
+If the value of $x$ is initially $N$, is there any sequence of operations that consists of \textbf{exactly} $A$ operations of type 1 and \textbf{exactly} $B$ operations of type 2, such that the final value of $x$ is $N \cdot 2^k$ for some non-negative integer $k$?
+
+\psection{Input}
+
+Input consists of three integers $N$, $A$, and $B$ ($1 \leq N \leq 10^{18}$, $0 \leq A, B \leq 10^{18}$, $A + B \geq 1$).
+
+
+\psection{Output}
+Output a single line containing \texttt{YES} if it is possible to make the final value of $x$ equal to $N \cdot 2^k$ where $k$ is a non-negative integer, or \texttt{NO} otherwise.
+
+\exmp{1}{
+14 2 2
+}{
+YES
+}
+
+\textit{Explanation of Sample 1:} Initially, $x = 14$. You can do the following sequence of operations:
+
+\begin{enumerate}
+  \item Do a type 1 operation. $x = 14 \textrm{ AND } 28 = 12$.
+  \item Do a type 1 operation. $x = 12 \textrm{ AND } 24 = 8$.
+  \item Do a type 2 operation. $x = 8 \textrm{ OR } 16 = 24$.
+  \item Do a type 2 operation. $x = 24 \textrm{ OR } 48 = 56$.
+\end{enumerate}
+
+The final value of $x$ is $56 = 14 \cdot 2^2$.
+
+
+\exmp{2}{
+1 0 9
+}{
+NO
+}
+
+\blankpage % use this if problem is only 1 page
+
+\end{document}

@@ -1,0 +1,76 @@
+\input{tpl_icpc.tex}
+
+\begin{document}
+
+\ptitle{PA}{Scrambled Scrabble}
+
+You are playing a word game using a standard set of $26$ uppercase English letters: \texttt{A} - \texttt{Z}.
+In this game, you can form \emph{vowels} and \emph{consonants} as follows.
+
+\begin{itemize}
+  \item The letters \texttt{A}, \texttt{E}, \texttt{I}, \texttt{O}, and \texttt{U} can only form a vowel.
+  \item The letter \texttt{Y} can form either a vowel or a consonant.
+  \item Each of the remaining letters other than \texttt{A}, \texttt{E}, \texttt{I}, \texttt{O}, \texttt{U}, and \texttt{Y} can only form a consonant.
+  \item The string \texttt{NG} can form a single consonant when concatenated together.
+\end{itemize}
+
+Denote a \emph{syllable} as a concatenation of a consonant, a vowel, and a consonant in that order.
+A \emph{word} is a concatenation of one or more syllables.
+
+You are given a string $S$ and you want to create a word from it.
+You are allowed to delete zero or more letters from $S$ and rearrange the remaining letters to form the word.
+Find the length of the longest word that can be created, or determine if no words can be created.
+
+\psection{Input}
+A single line consisting of a string $S$ ($1 \leq |S| \leq 5000$).
+The string $S$ consists of only uppercase English letters.
+
+
+\psection{Output}
+If a word cannot be created, output \texttt{0}.
+Otherwise, output a single integer representing the length of longest word that can be created.
+
+
+\exmp{1}{
+ICPCJAKARTA
+}{
+9
+}
+
+\textit{Explanation of Sample 1:}
+A possible longest word is \texttt{JAKCARTAP}, consisting of the syllables \texttt{JAK}, \texttt{CAR}, and \texttt{TAP}.
+
+\exmp{2}{
+NGENG 
+}{
+5
+}
+
+\textit{Explanation of Sample 2:}
+The whole string $S$ is a word consisting of one syllable which is the concatenation of the consonant \texttt{NG}, the vowel \texttt{E}, and the consonant \texttt{NG}.
+
+\exmp{3}{
+YYY 
+}{
+3
+}
+
+\textit{Explanation of Sample 3:}
+The whole string $S$ is a word consisting of one syllable which is the concatenation of the consonant \texttt{Y}, the vowel \texttt{Y}, and the consonant \texttt{Y}.
+
+\exmp{4}{
+DANGAN
+}{
+6
+}
+
+\textit{Explanation of Sample 4:}
+The whole string $S$ is a word consisting of two syllables: \texttt{DAN} and \texttt{GAN}.
+
+\exmp{5}{
+AEIOUY
+}{
+0
+}
+
+\end{document}

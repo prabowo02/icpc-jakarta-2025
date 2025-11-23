@@ -1,0 +1,68 @@
+\input{tpl_icpc.tex}
+
+\begin{document}
+
+\ptitle{G}{Grid Game 2×2}
+
+There is a $10^9 \times 10^9$ grid, with rows numbered from $1$ to $10^9$ and columns numbered from $1$ to $10^9$.
+Denote $(r, c)$ as the cell at row $r$ and column $c$.
+
+Initially, exactly $N$ of the cells are black, and the rest are white.
+The $i$-th black cell is located at $(R_i, C_i)$.
+
+Your childhood friends, Kita and Kami, will alternately take turns playing on this grid, with Kita moving first.
+A turn in the game proceeds as follows.
+
+\begin{enumerate}
+\item Pick a black cell $(r, c)$.
+\item Pick a subset $K \subseteq \{1, 2, \ldots, t\}$ where $t$ is the largest integer such that $2^t \leq \min(r, c)$. The set $K$ may be empty.
+\item For each $k \in K$, toggle the colour of \textbf{all} cells $(r-i, c-j)$ satisfying $0 \leq i < 2^k$, $0 \leq j < 2^k$, and $(i, j) \neq (0, 0)$. Toggling a colour means changing black colour to white and vice versa.
+\item Toggle the colour of cell $(r, c)$. Note that the colour of cell $(r, c)$ becomes white after the toggle.
+\end{enumerate}
+
+A player who is unable to play on their turn, i.e., there are no black cells anymore, loses the game, and the opposing player wins the game. If both players play optimally, determine who will win the game.
+
+
+\psection{Input}
+
+The first line contains an integer $N$ ($1 \leq N \leq 200\,000$) representing the number of black cells.
+Each of the next $N$ lines contains two integers $R_i$ and $C_i$ ($1 \leq R_i, C_i \leq 10^9$) representing the location of the $i$-th black cell. All the given black cells are different.
+
+\psection{Output}
+
+Output one line, containing either \texttt{Kita} if the first player will win the game, or $\texttt{Kami}$ otherwise.
+
+\exmp{1}{
+4\\
+1 2\\
+1 3\\
+2 2\\
+2 3
+}{
+Kita
+}
+
+\textit{Explanation of Sample 1:} The first player picks the cell $(2, 3)$ and the set $K = \{ 1 \}$ and all the cells become white afterwards.
+
+\exmp{2}{
+1\\
+8 8
+}{
+Kita
+}
+
+\textit{Explanation of Sample 2:} The first player picks the cell $(8, 8)$ and the set $K$ as an empty set, and the only black cell becomes white afterwards.
+
+\exmp{3}{
+2\\
+2 4\\
+4 2
+}{
+Kami
+}
+
+\textit{Explanation of Sample 3:} The second player can always mirror the last move made by the first player.
+
+% \blankpage % use this if problem is only 1 page
+
+\end{document}

@@ -1,0 +1,1 @@
+n,m,q=map(int,input().split());print(pow(m,n-q,998244353))
